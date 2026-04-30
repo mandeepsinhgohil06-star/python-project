@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Disease Outbreak Alerts - ArogyaPulse{% endblock %}
+
+{% block content %}
+<h1>&#128680; Disease Outbreak Alerts</h1>
+<p class="page-desc">Monitor disease outbreaks and cluster detection results</p>
+
+{% if alerts %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Disease</th>
+            <th>Location</th>
+            <th>Severity</th>
+            <th>Report Count</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for alert in alerts %}
+        <tr>
+            <td><strong>{{ alert.disease_name }}</strong></td>
+            <td>{{ alert.location }}</td>
+            <td><span class="badge badge-{{ alert.severity }}">{{ alert.severity|capitalize }}</span></td>
+            <td>{{ alert.report_count }}</td>
+            <td>{{ alert.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+    <p>No disease alerts at this time. <a href="{{ url_for('disease.report') }}">Submit a health report</a> to help detect outbreaks.</p>
+</div>
+{% endif %}
+
+<div class="section">
+    <a href="{{ url_for('disease.report') }}" class="btn btn-primary">Submit Health Report</a>
+    <a href="{{ url_for('disease.reports') }}" class="btn btn-secondary">View All Reports</a>
+</div>
+{% endblock %}

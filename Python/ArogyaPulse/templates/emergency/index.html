@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Emergency Services - ArogyaPulse{% endblock %}
+
+{% block content %}
+<h1>&#128680; Emergency Services</h1>
+<p class="page-desc">Emergency contacts and nearest hospitals</p>
+
+<div class="form-card">
+    <form method="GET">
+        <div class="form-group">
+            <label for="city">Search Hospitals by City</label>
+            <input type="text" id="city" name="city" value="{{ city }}" placeholder="e.g. Delhi, Mumbai">
+        </div>
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+</div>
+
+<div class="section">
+    <h2>&#128222; Emergency Contact Numbers</h2>
+    <div class="emergency-grid">
+        {% for contact in emergency_contacts %}
+        <div class="emergency-card">
+            <h4>{{ contact.name }}</h4>
+            <p class="emergency-number">{{ contact.number }}</p>
+            <p class="emergency-desc">{{ contact.description }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="section">
+    <h2>&#127973; Nearest Emergency Hospitals</h2>
+    {% if hospitals %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Address</th>
+                <th>City</th>
+                <th>Phone</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for h in hospitals %}
+            <tr>
+                <td><strong>{{ h.name }}</strong></td>
+                <td>{{ h.address }}</td>
+                <td>{{ h.city }}</td>
+                <td><a href="tel:{{ h.phone }}">{{ h.phone }}</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state"><p>No emergency hospitals found for this city. Try a different city.</p></div>
+    {% endif %}
+</div>
+{% endblock %}

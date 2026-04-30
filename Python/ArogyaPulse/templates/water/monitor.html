@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Water Quality Monitor - ArogyaPulse{% endblock %}
+
+{% block content %}
+<h1>&#128167; Water Quality Monitoring</h1>
+<p class="page-desc">Check water quality parameters and get safety alerts</p>
+
+<form method="POST" class="form-card">
+    <div class="form-group">
+        <label for="location">Enter Location / City</label>
+        <input type="text" id="location" name="location" value="{{ location }}" required placeholder="e.g. Delhi, Mumbai">
+    </div>
+    <button type="submit" class="btn btn-primary">Check Water Quality</button>
+</form>
+
+{% if water_data %}
+<div class="result-card">
+    <h3>Water Quality - {{ water_data.location }}</h3>
+    <div class="weather-info">
+        <div class="weather-stat">
+            <span class="stat-label">pH Level</span>
+            <span class="stat-value">{{ water_data.ph }}</span>
+        </div>
+        <div class="weather-stat">
+            <span class="stat-label">TDS (mg/L)</span>
+            <span class="stat-value">{{ water_data.tds }}</span>
+        </div>
+        <div class="weather-stat">
+            <span class="stat-label">Turbidity (NTU)</span>
+            <span class="stat-value">{{ water_data.turbidity }}</span>
+        </div>
+        <div class="weather-stat">
+            <span class="stat-label">Safety Status</span>
+            <span class="stat-value {% if water_data.is_safe %}safe{% else %}unsafe{% endif %}">
+                {% if water_data.is_safe %}Safe{% else %}Unsafe{% endif %}
+            </span>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% if water_alerts %}
+<div class="section">
+    <h3>&#128680; Water Quality Alerts</h3>
+    {% for alert in water_alerts %}
+    <div class="alert-card alert-{{ alert.severity }}">
+        <h4>{{ alert.type }}</h4>
+        <p>{{ alert.message }}</p>
+        <span class="badge badge-{{ alert.severity }}">{{ alert.severity|capitalize }}</span>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if recent_reports %}
+<div class="section">
+    <h3>Recent Water Quality Reports</h3>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Location</th>
+                <th>pH</th>
+                <th>TDS</th>
+                <th>Turbidity</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in recent_reports %}
+            <tr>
+                <td>{{ r.location }}</td>
+                <td>{{ r.ph }}</td>
+                <td>{{ r.tds }}</td>
+                <td>{{ r.turbidity }}</td>
+                <td>{% if r.is_safe %}<span class="safe">Safe</span>{% else %}<span class="unsafe">Unsafe</span>{% endif %}</td>
+                <td>{{ r.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+
+<div class="info-box">
+    <h4>Safe Water Ranges:</h4>
+    <ul>
+        <li><strong>pH:</strong> 6.5 - 8.5</li>
+        <li><strong>TDS:</strong> Below 500 mg/L</li>
+        <li><strong>Turbidity:</strong> Below 5 NTU</li>
+    </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ArogyaPulse{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="{{ url_for('main.index') }}">&#9889; ArogyaPulse</a>
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('main.index') }}">Home</a>
+            <a href="{{ url_for('disease.alerts') }}">Disease Alerts</a>
+            <a href="{{ url_for('disease.report') }}">Report</a>
+            <a href="{{ url_for('prediction.predict') }}">AI Predict</a>
+            <a href="{{ url_for('weather.alerts') }}">Weather</a>
+            <a href="{{ url_for('water.monitor') }}">Water Quality</a>
+            <a href="{{ url_for('hospital.hospitals') }}">Hospitals</a>
+            <a href="{{ url_for('hospital.book') }}">Book Appt</a>
+            <a href="{{ url_for('emergency.index') }}">Emergency</a>
+            <a href="{{ url_for('eco.tips') }}">Eco Tips</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <footer class="footer">
+        <p>&copy; 2025 ArogyaPulse - Smart Preventive Healthcare Platform</p>
+    </footer>
+</body>
+</html>

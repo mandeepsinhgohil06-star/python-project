@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}AI Health Prediction - ArogyaPulse{% endblock %}
+
+{% block content %}
+<h1>&#129302; AI-Based Health Prediction</h1>
+<p class="page-desc">Select your symptoms and let our ML model predict possible diseases</p>
+
+<form method="POST" class="form-card">
+    <div class="form-group">
+        <label>Select Symptoms:</label>
+        <div class="symptom-grid">
+            {% for symptom in symptoms %}
+            <label class="checkbox-label">
+                <input type="checkbox" name="symptoms" value="{{ symptom }}"
+                    {% if selected and symptom in selected %}checked{% endif %}>
+                {{ symptom.replace('_', ' ')|capitalize }}
+            </label>
+            {% endfor %}
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Predict Disease</button>
+</form>
+
+{% if result %}
+<div class="result-card">
+    <h2>&#129302; Prediction Results</h2>
+
+    <div class="result-highlight">
+        <h3>{{ result.predicted_disease }}</h3>
+        <p class="confidence">Confidence: {{ result.confidence }}%</p>
+    </div>
+
+    <div class="result-details">
+        <h4>Health Suggestion:</h4>
+        <p>{{ result.suggestion }}</p>
+    </div>
+
+    {% if result.top_predictions|length > 1 %}
+    <div class="result-details">
+        <h4>Other Possibilities:</h4>
+        <ul>
+            {% for pred in result.top_predictions %}
+            {% if pred.disease != result.predicted_disease %}
+            <li>{{ pred.disease }} ({{ pred.confidence }}%)</li>
+            {% endif %}
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <div class="result-details">
+        <h4>Your Symptoms:</h4>
+        <p>{{ result.input_symptoms|join(', ') }}</p>
+    </div>
+
+    <p class="disclaimer"><strong>Disclaimer:</strong> This is an AI-based prediction and should not replace professional medical advice. Please consult a doctor for proper diagnosis.</p>
+</div>
+{% endif %}
+{% endblock %}

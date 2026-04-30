@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Submit Health Report - ArogyaPulse{% endblock %}
+
+{% block content %}
+<h1>&#128221; Submit Health Report</h1>
+<p class="page-desc">Report your symptoms to help detect disease outbreaks in your area</p>
+
+<form method="POST" class="form-card">
+    <div class="form-group">
+        <label for="user_name">Your Name</label>
+        <input type="text" id="user_name" name="user_name" required placeholder="Enter your name">
+    </div>
+
+    <div class="form-group">
+        <label for="symptoms">Symptoms</label>
+        <input type="text" id="symptoms" name="symptoms" required placeholder="e.g. fever, headache, cough, body_pain">
+        <small>Enter symptoms separated by commas (e.g. fever, headache, cough)</small>
+    </div>
+
+    <div class="form-group">
+        <label for="location">Location / City</label>
+        <input type="text" id="location" name="location" required placeholder="e.g. Delhi, Mumbai">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit Report</button>
+</form>
+
+<div class="section">
+    <a href="{{ url_for('disease.alerts') }}" class="btn btn-secondary">View Alerts</a>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Appointments - ArogyaPulse{% endblock %}
+
+{% block content %}
+<h1>&#128197; Appointments</h1>
+<p class="page-desc">View and manage your appointments</p>
+
+{% if appointments %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Hospital</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in appointments %}
+        <tr>
+            <td>{{ a.patient_name }}</td>
+            <td>{{ a.doctor.name }}</td>
+            <td>{{ a.doctor.hospital.name }}</td>
+            <td>{{ a.date }}</td>
+            <td>{{ a.time }}</td>
+            <td>
+                {% if a.status == 'booked' %}<span class="badge badge-medium">Booked</span>
+                {% elif a.status == 'cancelled' %}<span class="badge badge-high">Cancelled</span>
+                {% elif a.status == 'completed' %}<span class="badge badge-low">Completed</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if a.status == 'booked' %}
+                <a href="{{ url_for('hospital.cancel_appointment', appointment_id=a.id) }}"
+                   class="btn btn-sm btn-danger" onclick="return confirm('Cancel this appointment?')">Cancel</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state"><p>No appointments yet. <a href="{{ url_for('hospital.book') }}">Book one now</a>.</p></div>
+{% endif %}
+
+<div class="section">
+    <a href="{{ url_for('hospital.book') }}" class="btn btn-primary">Book New Appointment</a>
+</div>
+{% endblock %}

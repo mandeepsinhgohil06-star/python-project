@@ -1,0 +1,101 @@
+symptoms,disease
+"fever,headache,cough,runny_nose,sneezing",Common Cold
+"fever,headache,cough,sore_throat,runny_nose",Common Cold
+"cough,sneezing,runny_nose,watery_eyes",Common Cold
+"fever,headache,cold,sore_throat",Common Cold
+"runny_nose,sneezing,watery_eyes,cough",Common Cold
+"fever,headache,body_pain,cold,fatigue",Flu
+"fever,headache,body_pain,chills,fatigue,cough",Flu
+"fever,chills,body_pain,muscle_pain,fatigue",Flu
+"fever,headache,sore_throat,cough,fatigue,body_pain",Flu
+"fever,body_pain,chills,sweating,headache",Flu
+"fever,headache,rash,body_pain,joint_pain",Dengue
+"fever,rash,body_pain,joint_pain,nausea",Dengue
+"fever,headache,joint_pain,rash,sweating",Dengue
+"high_blood_pressure,fever,rash,body_pain",Dengue
+"fever,joint_pain,rash,nausea,vomiting",Dengue
+"fever,headache,chills,sweating,nausea",Malaria
+"fever,chills,sweating,headache,nausea,vomiting",Malaria
+"fever,sweating,chills,body_pain,headache",Malaria
+"fever,chills,sweating,abdominal_pain",Malaria
+"fever,headache,sweating,nausea,fatigue",Malaria
+"fever,headache,abdominal_pain,loss_of_appetite,diarrhea",Typhoid
+"fever,abdominal_pain,loss_of_appetite,diarrhea,fatigue",Typhoid
+"fever,headache,abdominal_pain,nausea,loss_of_appetite",Typhoid
+"fever,diarrhea,abdominal_pain,fatigue,loss_of_appetite",Typhoid
+"headache,abdominal_pain,diarrhea,fever",Typhoid
+"fever,cough,chest_pain,breathing_difficulty,fatigue",Pneumonia
+"cough,chest_pain,breathing_difficulty,fever,chills",Pneumonia
+"fever,cough,breathing_difficulty,chest_pain,sweating",Pneumonia
+"cough,breathing_difficulty,fever,fatigue,chest_pain",Pneumonia
+"breathing_difficulty,chest_pain,cough,fever",Pneumonia
+"cough,breathing_difficulty,chest_pain,wheezing",Asthma
+"breathing_difficulty,cough,chest_pain,fatigue",Asthma
+"cough,breathing_difficulty,chest_pain,dizziness",Asthma
+"breathing_difficulty,cough,fatigue,sore_throat",Asthma
+"chest_pain,cough,breathing_difficulty,wheezing",Asthma
+"nausea,vomiting,diarrhea,abdominal_pain,fever",Food Poisoning
+"vomiting,diarrhea,abdominal_pain,nausea,fatigue",Food Poisoning
+"nausea,vomiting,abdominal_pain,fever,loss_of_appetite",Food Poisoning
+"diarrhea,vomiting,nausea,fever,abdominal_pain",Food Poisoning
+"vomiting,nausea,diarrhea,stomach_pain",Food Poisoning
+"headache,dizziness,nausea,fatigue,sensitivity_to_light",Migraine
+"headache,dizziness,nausea,fatigue",Migraine
+"headache,dizziness,vomiting,fatigue",Migraine
+"dizziness,headache,nausea,eye_redness",Migraine
+"headache,nausea,dizziness,fatigue",Migraine
+"fever,cough,breathing_difficulty,fatigue,loss_of_appetite",COVID-19
+"fever,cough,fatigue,body_pain,loss_of_appetite",COVID-19
+"fever,cough,breathing_difficulty,sore_throat,fatigue",COVID-19
+"cough,fever,fatigue,body_pain,headache",COVID-19
+"fever,loss_of_appetite,cough,breathing_difficulty",COVID-19
+"diarrhea,vomiting,nausea,abdominal_pain,dehydration",Cholera
+"vomiting,diarrhea,abdominal_pain,nausea,fatigue",Cholera
+"diarrhea,vomiting,dehydration,abdominal_pain",Cholera
+"vomiting,diarrhea,nausea,fever,abdominal_pain",Cholera
+"diarrhea,vomiting,dehydration,fever",Cholera
+"cough,fever,night_sweats,weight_loss,fatigue",Tuberculosis
+"cough,fever,weight_loss,night_sweats,loss_of_appetite",Tuberculosis
+"cough,fever,fatigue,weight_loss,chest_pain",Tuberculosis
+"fever,cough,night_sweats,weight_loss",Tuberculosis
+"cough,chest_pain,weight_loss,fatigue,fever",Tuberculosis
+"cough,chest_pain,breathing_difficulty,fatigue,fever",Bronchitis
+"cough,chest_pain,fatigue,sore_throat,fever",Bronchitis
+"cough,chest_pain,breathing_difficulty,sore_throat",Bronchitis
+"fever,cough,chest_pain,fatigue",Bronchitis
+"cough,sore_throat,chest_pain,breathing_difficulty",Bronchitis
+"fever,headache,sore_throat,cough,fatigue",Sinusitis
+"headache,sore_throat,runny_nose,cough,facial_pain",Sinusitis
+"fever,headache,runny_nose,sore_throat,cough",Sinusitis
+"headache,sore_throat,cough,runny_nose,fatigue",Sinusitis
+"fever,headache,sore_throat,runny_nose",Sinusitis
+"fever,rash,skin_itching,blisters,fatigue",Chickenpox
+"rash,skin_itching,blisters,fever,loss_of_appetite",Chickenpox
+"fever,rash,blisters,skin_itching,headache",Chickenpox
+"rash,blisters,fever,skin_itching,fatigue",Chickenpox
+"fever,skin_itching,blisters,rash",Chickenpox
+"fever,nausea,loss_of_appetite,abdominal_pain,yellowing_eyes",Hepatitis A
+"nausea,loss_of_appetite,yellowing_eyes,dark_urine,fatigue",Hepatitis A
+"fever,abdominal_pain,yellowing_eyes,nausea,fatigue",Hepatitis A
+"yellowing_eyes,dark_urine,nausea,loss_of_appetite",Hepatitis A
+"fever,nausea,yellowing_eyes,abdominal_pain",Hepatitis A
+"eye_redness,watery_eyes,skin_itching,discharge",Conjunctivitis
+"eye_redness,watery_eyes,swelling,itching",Conjunctivitis
+"watery_eyes,eye_redness,fatigue,headache",Conjunctivitis
+"eye_redness,watery_eyes,pain,discharge",Conjunctivitis
+"watery_eyes,eye_redness,swelling",Conjunctivitis
+"joint_pain,stiffness,swelling,fatigue,back_pain",Arthritis
+"joint_pain,stiffness,swelling,back_pain,fatigue",Arthritis
+"joint_pain,stiffness,swelling,muscle_pain",Arthritis
+"back_pain,joint_pain,stiffness,swelling",Arthritis
+"joint_pain,swelling,stiffness,fatigue",Arthritis
+"frequent_urination,increased_thirst,fatigue,weight_loss",Diabetes
+"increased_thirst,frequent_urination,fatigue,blurred_vision",Diabetes
+"frequent_urination,increased_thirst,weight_loss,fatigue",Diabetes
+"increased_thirst,frequent_urination,weight_loss",Diabetes
+"frequent_urination,fatigue,increased_thirst,weight_loss",Diabetes
+"headache,dizziness,chest_pain,fatigue,high_blood_pressure",Hypertension
+"dizziness,headache,chest_pain,high_blood_pressure",Hypertension
+"headache,fatigue,dizziness,high_blood_pressure",Hypertension
+"chest_pain,dizziness,high_blood_pressure,headache",Hypertension
+"dizziness,headache,high_blood_pressure,fatigue",Hypertension

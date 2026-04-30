@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Doctors - ArogyaPulse{% endblock %}
+
+{% block content %}
+<h1>&#129658; Doctors</h1>
+<p class="page-desc">Browse doctors by hospital</p>
+
+<div class="form-card">
+    <form method="GET">
+        <div class="form-group">
+            <label for="hospital_id">Filter by Hospital</label>
+            <select id="hospital_id" name="hospital_id" onchange="this.form.submit()">
+                <option value="">All Hospitals</option>
+                {% for h in hospitals %}
+                <option value="{{ h.id }}" {% if selected_hospital and selected_hospital.id == h.id %}selected{% endif %}>
+                    {{ h.name }} ({{ h.city }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+    </form>
+</div>
+
+{% if selected_hospital %}
+<p class="filter-info">Showing doctors at <strong>{{ selected_hospital.name }}</strong></p>
+{% endif %}
+
+{% if doctors %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Specialization</th>
+            <th>Hospital</th>
+            <th>Available</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in doctors %}
+        <tr>
+            <td>{{ d.name }}</td>
+            <td>{{ d.specialization }}</td>
+            <td>{{ d.hospital.name }}</td>
+            <td>{% if d.available %}<span class="safe">Yes</span>{% else %}<span class="unsafe">No</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state"><p>No doctors found.</p></div>
+{% endif %}
+
+<div class="section">
+    <a href="{{ url_for('hospital.book') }}" class="btn btn-primary">Book Appointment</a>
+    <a href="{{ url_for('hospital.hospitals') }}" class="btn btn-secondary">View Hospitals</a>
+</div>
+{% endblock %}

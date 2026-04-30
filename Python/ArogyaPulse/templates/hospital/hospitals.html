@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Hospitals - ArogyaPulse{% endblock %}
+
+{% block content %}
+<h1>&#127973; Hospitals</h1>
+<p class="page-desc">Browse registered hospitals</p>
+
+{% if hospitals %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Address</th>
+            <th>City</th>
+            <th>Phone</th>
+            <th>Emergency</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for h in hospitals %}
+        <tr>
+            <td><strong>{{ h.name }}</strong></td>
+            <td>{{ h.address }}</td>
+            <td>{{ h.city }}</td>
+            <td>{{ h.phone }}</td>
+            <td>{% if h.is_emergency %}<span class="safe">Yes</span>{% else %}No{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state"><p>No hospitals registered yet.</p></div>
+{% endif %}
+
+<div class="section">
+    <a href="{{ url_for('hospital.doctors') }}" class="btn btn-primary">View Doctors</a>
+    <a href="{{ url_for('hospital.book') }}" class="btn btn-secondary">Book Appointment</a>
+</div>
+{% endblock %}

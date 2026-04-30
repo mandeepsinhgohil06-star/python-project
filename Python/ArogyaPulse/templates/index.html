@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}ArogyaPulse - Smart Preventive Healthcare{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>&#9889; ArogyaPulse</h1>
+    <p class="subtitle">Smart AI-Enabled Preventive Healthcare Platform</p>
+    <p>Early health warnings. Disease alerts. Environmental monitoring. All in one place.</p>
+</div>
+
+<div class="dashboard-grid">
+    <div class="card" onclick="location.href='{{ url_for('disease.alerts') }}'">
+        <div class="card-icon">&#128680;</div>
+        <h3>Disease Alerts</h3>
+        <p>Real-time outbreak monitoring and cluster detection</p>
+    </div>
+    <div class="card" onclick="location.href='{{ url_for('prediction.predict') }}'">
+        <div class="card-icon">&#129302;</div>
+        <h3>AI Health Prediction</h3>
+        <p>ML-powered disease prediction from symptoms</p>
+    </div>
+    <div class="card" onclick="location.href='{{ url_for('weather.alerts') }}'">
+        <div class="card-icon">&#127781;</div>
+        <h3>Weather Alerts</h3>
+        <p>Health alerts based on weather conditions</p>
+    </div>
+    <div class="card" onclick="location.href='{{ url_for('water.monitor') }}'">
+        <div class="card-icon">&#128167;</div>
+        <h3>Water Quality</h3>
+        <p>Monitor water safety in your area</p>
+    </div>
+    <div class="card" onclick="location.href='{{ url_for('hospital.hospitals') }}'">
+        <div class="card-icon">&#127973;</div>
+        <h3>Hospitals</h3>
+        <p>Find hospitals and book appointments</p>
+    </div>
+    <div class="card" onclick="location.href='{{ url_for('emergency.index') }}'">
+        <div class="card-icon">&#128680;</div>
+        <h3>Emergency</h3>
+        <p>Emergency contacts and nearest hospitals</p>
+    </div>
+    <div class="card" onclick="location.href='{{ url_for('eco.tips') }}'">
+        <div class="card-icon">&#127807;</div>
+        <h3>Eco Tips</h3>
+        <p>Health and environment tips</p>
+    </div>
+    <div class="card" onclick="location.href='{{ url_for('disease.report') }}'">
+        <div class="card-icon">&#128221;</div>
+        <h3>Report Symptoms</h3>
+        <p>Submit a health report to help detect outbreaks</p>
+    </div>
+</div>
+
+{% if alerts %}
+<div class="section">
+    <h2>&#128680; Recent Disease Alerts</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Disease</th>
+                <th>Location</th>
+                <th>Severity</th>
+                <th>Reports</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for alert in alerts %}
+            <tr>
+                <td>{{ alert.disease_name }}</td>
+                <td>{{ alert.location }}</td>
+                <td><span class="badge badge-{{ alert.severity }}">{{ alert.severity }}</span></td>
+                <td>{{ alert.report_count }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+
+{% if hospitals %}
+<div class="section">
+    <h2>&#127973; Emergency Hospitals</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>City</th>
+                <th>Phone</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for h in hospitals %}
+            <tr>
+                <td>{{ h.name }}</td>
+                <td>{{ h.city }}</td>
+                <td>{{ h.phone }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}
