@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Weather Health Alerts - ArogyaPulse{% endblock %}
+
+{% block content %}
+<h1>&#127781; Weather-Based Health Alerts</h1>
+<p class="page-desc">Check weather conditions and get health-related alerts</p>
+
+<form method="POST" class="form-card">
+    <div class="form-group">
+        <label for="city">Enter City Name</label>
+        <input type="text" id="city" name="city" value="{{ city }}" required placeholder="e.g. Delhi, Mumbai, Bangalore">
+    </div>
+    <button type="submit" class="btn btn-primary">Check Weather</button>
+</form>
+
+{% if weather_data %}
+<div class="result-card">
+    <h3>Weather Data for {{ weather_data.city }}</h3>
+    <div class="weather-info">
+        <div class="weather-stat">
+            <span class="stat-label">Temperature</span>
+            <span class="stat-value">{{ weather_data.temperature }}&deg;C</span>
+        </div>
+        <div class="weather-stat">
+            <span class="stat-label">Humidity</span>
+            <span class="stat-value">{{ weather_data.humidity }}%</span>
+        </div>
+        <div class="weather-stat">
+            <span class="stat-label">Condition</span>
+            <span class="stat-value">{{ weather_data.condition }}</span>
+        </div>
+        <div class="weather-stat">
+            <span class="stat-label">Wind Speed</span>
+            <span class="stat-value">{{ weather_data.wind_speed }} km/h</span>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% if health_alerts %}
+<div class="section">
+    <h3>&#128680; Health Alerts</h3>
+    {% for alert in health_alerts %}
+    <div class="alert-card alert-{{ alert.severity }}">
+        <h4>{{ alert.type }}</h4>
+        <p>{{ alert.message }}</p>
+        <span class="badge badge-{{ alert.severity }}">{{ alert.severity|capitalize }}</span>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if recent_alerts %}
+<div class="section">
+    <h3>Recent Weather Alerts</h3>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>City</th>
+                <th>Message</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in recent_alerts %}
+            <tr>
+                <td>{{ a.alert_type }}</td>
+                <td>{{ a.city }}</td>
+                <td>{{ a.message[:80] }}{% if a.message|length > 80 %}...{% endif %}</td>
+                <td>{{ a.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

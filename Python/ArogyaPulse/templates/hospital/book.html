@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Book Appointment - ArogyaPulse{% endblock %}
+
+{% block content %}
+<h1>&#128197; Book Appointment</h1>
+<p class="page-desc">Schedule an appointment with a doctor</p>
+
+<form method="POST" class="form-card">
+    <div class="form-group">
+        <label for="patient_name">Patient Name</label>
+        <input type="text" id="patient_name" name="patient_name" required placeholder="Enter your full name">
+    </div>
+
+    <div class="form-group">
+        <label for="patient_phone">Phone Number</label>
+        <input type="text" id="patient_phone" name="patient_phone" required placeholder="e.g. +91-9876543210">
+    </div>
+
+    <div class="form-group">
+        <label for="doctor_id">Select Doctor</label>
+        <select id="doctor_id" name="doctor_id" required>
+            <option value="">-- Choose a Doctor --</option>
+            {% for d in doctors %}
+            <option value="{{ d.id }}">{{ d.name }} - {{ d.specialization }} ({{ d.hospital.name }})</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required>
+        </div>
+        <div class="form-group">
+            <label for="time">Time</label>
+            <input type="time" id="time" name="time" required>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="notes">Notes (optional)</label>
+        <textarea id="notes" name="notes" rows="3" placeholder="Any additional notes for the doctor"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Book Appointment</button>
+</form>
+
+<div class="section">
+    <a href="{{ url_for('hospital.appointments') }}" class="btn btn-secondary">View Appointments</a>
+</div>
+{% endblock %}

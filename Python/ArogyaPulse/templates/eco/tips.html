@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Eco Tips - ArogyaPulse{% endblock %}
+
+{% block content %}
+<h1>&#127807; Health &amp; Environment Tips</h1>
+<p class="page-desc">Practical tips for a healthier life and a cleaner environment</p>
+
+<div class="tips-grid">
+    {% for category in tip_categories %}
+    <div class="tip-card">
+        <h3>{{ category.category }}</h3>
+        <ul>
+            {% for tip in category.tips %}
+            <li>{{ tip }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
